@@ -1,0 +1,36 @@
+@extends('layouts.app')
+
+@section('title', 'عرض طلب استثناء')
+
+@section('content')
+    <h2>بيانات طلب الاستثناء</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>الطالب</th>
+            <td>{{ $exceptionRequest->violation->student->first_name ?? '-' }} {{ $exceptionRequest->violation->student->last_name ?? '' }}</td>
+        </tr>
+        <tr>
+            <th>المخالفة</th>
+            <td>{{ $exceptionRequest->violation->description ?? '-' }}</td>
+        </tr>
+        <tr>
+            <th>سبب الطلب</th>
+            <td>{{ $exceptionRequest->reason }}</td>
+        </tr>
+        <tr>
+            <th>المرفق</th>
+            <td>{{ $exceptionRequest->request_attachment ?? '-' }}</td>
+        </tr>
+        <tr>
+            <th>الحالة</th>
+            <td>{{ $exceptionRequest->status }}</td>
+        </tr>
+        <tr>
+            <th>المرحلة الحالية</th>
+            <td>{{ $exceptionRequest->current_satge }}</td>
+        </tr>
+    </table>
+
+    <a href="{{ route('exception_requests.index') }}" class="btn btn-secondary">العودة للقائمة</a>
+@endsection

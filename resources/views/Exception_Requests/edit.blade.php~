@@ -1,0 +1,32 @@
+@extends('layouts.app')
+
+@section('title', 'تعديل طلب استثناء')
+
+@section('content')
+    <h2>تعديل طلب الاستثناء</h2>
+
+    <form action="{{ route('exception_requests.update', $exceptionRequest->id) }}" method="POST">
+        @csrf
+        @method('PUT')
+        <div class="mb-3">
+            <label class="form-label">المخالفة</label>
+            <select name="violation_id" class="form-select" required>
+                @foreach($violations as $violation)
+                    <option value="{{ $violation->id }}" {{ old('violation_id', $exceptionRequest->violation_id) == $violation->id ? 'selected' : '' }}>
+                        {{ $violation->student->first_name ?? '-' }} - {{ $violation->description }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">سبب الطلب</label>
+            <textarea name="reason" class="form-control" rows="3" required>{{ old('reason', $exceptionRequest->reason) }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">المرفق (اختياري)</label>
+            <input type="text" name="request_attachment" class="form-control" value="{{ old('request_attachment', $exceptionRequest->request_attachment) }}">
+        </div>
+        <button type="submit" class="btn btn-primary">تحديث</button>
+        <a href="{{ route('exception_requests.index') }}" class="btn btn-secondary">إلغاء</a>
+    </form>
+@endsection

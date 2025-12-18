@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Minute extends Model
+{
+    protected $fillable = [
+        'title',
+        'meeting_date',
+        'file_path',
+        'minute_id',
+        'incoming_id',
+        'entity',
+        'program_ids',
+        'university_id',
+        'faculty_id',
+    ];
+
+    protected $casts = [
+        'program_ids'  => 'array',
+        'meeting_date' => 'date',
+    ];
+
+    // المذكرة تحتوي على مخالفات
+    public function violations()
+    {
+        return $this->hasMany(Violation::class);
+    }
+
+    // المذكرة تحتوي على طلاب عبر المخالفات
+    public function students()
+    {
+        return $this->hasManyThrough(
+            Student::class,
+            Violation::class,
+            'minute_id',   // FK في violations
+            'id',          // PK في students
+            'id',          // PK في minutes
+            'student_id'   // FK في violations
+        );
+    }
+}

@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\University;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+
+class UniversityController extends Controller
+{
+    public function index()
+    {
+        $this->authorize('view-all');
+        $universities = University::all();
+        return view('universities.index', compact('universities'));
+    }
+
+    public function create()
+    {
+        $this->authorize('create-all');
+        return view('universities.create');
+    }
+
+    public function store(Request $request)
+    {
+        $this->authorize('create-all');
+        // ... (قواعد التحقق) ...
+        University::create($request->all());
+        return redirect()->route('universities.index')->with('success', 'تم إنشاء الجامعة بنجاح.');
+    }
+
+    public function show(University $university)
+    {
+        $this->authorize('view-all');
+        return view('universities.show', compact('university'));
+    }
+
+    public function edit(University $university)
+    {
+        $this->authorize('edit-all');
+        return view('universities.edit', compact('university'));
+    }
+
+    public function update(Request $request, University $university)
+    {
+        $this->authorize('edit-all');
+        // ... (قواعد التحقق) ...
+        $university->update($request->all());
+        return redirect()->route('universities.index')->with('success', 'تم تحديث بيانات الجامعة بنجاح.');
+    }
+
+    public function destroy(University $university)
+    {
+        $this->authorize('delete-all');
+        $university->delete();
+        return redirect()->route('universities.index')->with('success', 'تم حذف الجامعة بنجاح.');
+    }
+}

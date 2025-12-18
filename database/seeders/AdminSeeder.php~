@@ -1,0 +1,47 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use App\Models\User;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+
+class AdminSeeder extends Seeder
+{
+    public function run()
+    {
+        // 1. إنشاء الدور (Admin)
+        $adminRole = Role::firstOrCreate(['name' => 'admin']);
+
+        // 2. إنشاء الصلاحيات وربطها بالدور
+        $permissions = [
+            'manage users',
+            'manage exceptions',
+            'manage universities',
+            'manage faculties',
+            'manage students',
+        ];
+
+        foreach ($permissions as $perm) {
+            $permission = Permission::firstOrCreate(['name' => $perm]);
+            $adminRole->givePermissionTo($permission);
+        }
+
+        // 3. إنشاء مستخدم الأدمن أو تحديثه إذا موجود
+        $admin = User::updateOrCreate(
+            ['email' => 'admin@gmail.com'], // المستخدم الفريد
+            [
+                'name' => 'Admin',
+                'job' => 'مدير النظام',
+                'user_name' => 'admin',
+                'password' => bcrypt('admin123'), // كلمة المرور
+            ]
+        );
+
+        // 4. إعطاء الدور للمستخدم
+        $admin->assignRole($adminRole);
+
+        $this->command->info('Admin user and permissions created successfully!');
+    }
+}

@@ -1,0 +1,53 @@
+@extends('layouts.app')
+
+@section('content')
+    <div class="container mx-auto py-6">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">قائمة الطلاب</h2>
+            <a href="{{ route('students.create') }}" class="btn btn-success m-2">إضافة طالب جديد</a>
+        </div>
+
+        @if($students->count() > 0)
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-300 rounded-lg">
+                    <thead class="bg-gray-100">
+                    <tr class="text-center">
+                        <th class="py-3 px-4 border">#</th>
+                        <th class="py-3 px-4 border">الاسم الأول</th>
+                        <th class="py-3 px-4 border">رقم الجلوس</th>
+                        <th class="py-3 px-4 border"> النظام الدراسي</th>
+                        <th class="py-3 px-4 border">الإجراءات</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($students as $index => $student)
+                        <tr class="text-center border-t hover:bg-gray-50">
+                            <td class="py-2 px-4 border">{{ $index + 1 }}</td>
+                            <td class="py-2 px-4 border">{{ $student->full_name ?? '-' }}</td>
+                            <td class="py-2 px-4 border">{{ $student->seating_no }}</td>
+                            <td class="py-2 px-4 border">{{ $student->studySystem->name }}</td>
+                            <td class="py-2 px-4 border">
+                                <div class="flex justify-center gap-2">
+                                    <a href="{{ route('students.show', $student->id) }}" class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">عرض</a>
+                                    <a href="{{ route('students.edit', $student->id) }}" class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">تعديل</a>
+                                    <form action="{{ route('students.destroy', $student->id) }}" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف الطالب؟');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">حذف</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <div class="text-center bg-yellow-100 text-yellow-800 p-4 rounded">
+                لا توجد بيانات للطلاب بعد.
+            </div>
+        @endif
+
+    </div>
+@endsection
