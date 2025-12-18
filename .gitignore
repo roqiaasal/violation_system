@@ -1,24 +1,44 @@
+# Logs
 *.log
+npm-debug.log
+yarn-error.log
+
+# OS / IDE
 .DS_Store
+Thumbs.db
+/.idea
+/.vscode
+/.fleet
+/.zed
+/.nova
+
+# Environment
 .env
 .env.backup
 .env.production
+auth.json
+
+# PHP / Laravel
+/vendor
+/node_modules
 .phpactor.json
 .phpunit.result.cache
-/.fleet
-/.idea
-/.nova
 /.phpunit.cache
-/.vscode
-/.zed
-/auth.json
-/node_modules
+
+# Laravel storage & build
 /public/build
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
-/vendor
+
+# Homestead / Vagrant
 Homestead.json
 Homestead.yaml
-Thumbs.db
+/.vagrant
+
+# Old Laravel (safe to ignore)
+bootstrap/compiled.php
+app/storage/
+public_html/storage
+public_html/hot
